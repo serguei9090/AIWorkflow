@@ -12,7 +12,7 @@ Antigravity is a high-performance, MD-based framework designed to solve the chal
 Antigravity orchestrates a powerful "Triad" of AI layers, ensuring that the right intelligence is applied to the right task at the right time.
 - **Antigravity (Orchestrator)**: The central command center for context management and strategic task decomposition.
 - **Gemini CLI (Execution)**: Specialized subagents for high-speed local tasks like linting, formatting, and surgical code edits.
-- **Jules (Autonomy)**: An asynchronous remote agent for complex refactors and recursive autonomous loops.
+- **Jules CLI (Autonomy)**: An asynchronous remote agent called directly via the CLI (after committing and pushing the codebase) for complex refactors and recursive autonomous loops.
 
 ### 2. Universal Interoperability
 The framework is built on a "Portability First" philosophy. By standardizing the `.agents/` structure, the entire workflow intelligence can be teleported between projects with zero friction.

@@ -12,8 +12,9 @@ graph TD
     end
 
     subgraph "Remote Asynchronous Layer"
-        Antigravity -->|Complex Refactors| Jules["Jules CLI<br/>(Remote Agent)"]
-        Jules -->|Teleport/Push| RemoteEnv[Cloud Environment]
+        Antigravity -->|Commit & Push| GitHub[(GitHub/Origin)]
+        GitHub -->|jules remote new... --record| Jules["Jules CLI<br/>(Remote Agent)"]
+        Jules -->|Process Task| RemoteEnv[Cloud Environment]
         RemoteEnv -->|Apply Patch| Workspace
     end
 
@@ -62,15 +63,17 @@ Used for multi-file refactors and long-running feature builds that require async
 ```mermaid
 graph TD
     Antigravity{Antigravity} -->|Plan Refactor| TaskManifest[handoff.json]
-    TaskManifest -->|Instruction Context| JulesCLI["Jules CLI (Remote Agent)"]
+    TaskManifest -->|git add & commit| LocalRepo[(Local Repo)]
+    LocalRepo -->|git push origin| RemoteRepo[(Remote Repo)]
+    RemoteRepo -->|jules remote new... --record| JulesCLI["Jules CLI (Remote Agent)"]
     
     subgraph "Asynchronous Cloud Loop"
-        JulesCLI -->|Teleport/Code| CloudEnv["Remote Sandbox"]
+        JulesCLI -->|Clone & Code| CloudEnv["Remote Sandbox"]
         CloudEnv -->|Recursive Test/Fix| CloudEnv
         CloudEnv -->|Generate Patch| Patch["patch.diff"]
     end
     
-    Patch -->|jules pull --apply| Workspace[(Local Workspace)]
+    Patch -->|jules remote pull --apply| Workspace[(Local Workspace)]
     Workspace -->|Log Success| JULES_MD["docs/track/JULES.md"]
 ```
 
