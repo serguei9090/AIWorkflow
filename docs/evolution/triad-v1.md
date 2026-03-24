@@ -10,14 +10,13 @@ This workflow describes the default interaction pattern for the Antigravity-Gemi
     - Antigravity updates `docs/track/TODO.md`.
 
 2. **Work Assignment**
-    - IF task is < 3 files and < 200 lines: Call **Gemini CLI**.
-    - IF task involves system-wide refactoring or complex testing: Call **Jules**.
-    - IF task is documentation only: Call **Gemini @doc-agent**.
+    - IF task is < 3 files and < 200 lines: Handled locally by **Antigravity** or **Gemini CLI**.
+    - IF task involves system-wide refactoring or complex testing: Call **Jules CLI** directly (`jules remote new ... --record`).
 
 3. **Execution & Validation**
-    - Gemini/Jules executes the change.
-    - Pre-commit hooks (managed by Antigravity) run quality checks.
-    - Results are verified against the task ID.
+    - Code is committed and pushed upstream before Jules invocation.
+    - Jules processes the task remotely while Antigravity monitors or proceeds.
+    - Results are pulled and verified.
 
 4. **Completion**
     - Antigravity updates `docs/track/TODO.md`.

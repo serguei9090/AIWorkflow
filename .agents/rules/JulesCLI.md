@@ -18,10 +18,11 @@ Jules is a remote asynchronous coding agent. Use the CLI to delegate long-runnin
 ## 2. Standard Workflow Rules
 
 ### A. Initialization & Handoff
+- **Commit & Push**: Before starting a new session, you **MUST** ensure all local changes are committed and pushed upstream to GitHub so the remote agent has the latest code.
 - **Handoff Manifest**: Before starting a new session, you **MUST** generate a `handoff.json` in the `temp/` folder (as defined in `agents.yaml`).
 - **Manifest Content**: Include the *Active Task ID, Current Context, Constraints, and Rejected Paths*.
 - **Prompt Injection**: Always include a reference to the handoff manifest in the `--session` prompt: *"Refer to handoff.json for the latest architectural state and task boundaries."*
-- **Local Context**: Ensure the repository is specified using `--repo .`.
+- **Local Context**: Ensure the repository is specified using `--repo .` and the session is recorded using `--record`.
 
 ### B. Monitoring
 - Use `jules remote list --session` periodically.
@@ -64,7 +65,7 @@ Every time a new session is launched, pulled, or fails, you **MUST** update `doc
 
 ```powershell
 # Create a session for code optimization
-jules remote new --repo . --session "Optimize data processing loops in core modules. Perform direct file modifications. Do not use intermediate scripts."
+jules remote new --repo . --session "Optimize data processing loops in core modules. Perform direct file modifications. Do not use intermediate scripts." --record
 
 # Check if it is done
 jules remote list --session
