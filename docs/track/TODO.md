@@ -15,3 +15,5 @@ Every task must have a corresponding Detail File in `docs/TODOC/<ID>.md`.
 ### [Completed]
 - [x] **CORE_001**: Initialize `AGENTS.md` Source of Truth.
 - [x] **CORE_002**: Initialize tracking layers (`TODO.md`, `JULES.md`).
+- [x] **WORKFLOW_001**: Improve AI Workflow with stricter rules, personas, and architecture tracking.
+
