@@ -5,7 +5,12 @@
 Antigravity is a high-performance, MD-based framework designed to solve the challenges of **AI Workflow Integration, Interoperability, and Evolution**. It provides a structured ecosystem where diverse AI agents can collaborate seamlessly through standardized protocols, shared behavioral laws, and modular capabilities.
 
 ---
+## This is a personal learning project created for educational purposes and to explore different code concepts with ai concepts. 
 
+* **Status:** Personal sandbox / Portfolio piece.
+* **License:** This project is open-source and available for public educational use under the MIT License.
+* **Purpose:** Academic research and technical skill development.
+  
 ## 🚀 Core Pillars
 
 ### 1. Seamless Integration
